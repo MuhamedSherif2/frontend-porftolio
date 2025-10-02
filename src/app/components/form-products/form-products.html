@@ -1,0 +1,32 @@
+<section class="max-w-md mx-auto mt-6 p-6 bg-white rounded-2xl shadow-md space-y-4">
+    <h2 *ngIf="!editMode" class="text-xl font-semibold text-gray-800 text-center">Add Project</h2>
+    <h2 *ngIf="editMode" class="text-xl font-semibold text-gray-800 text-center">Edit Project</h2>
+
+    <input type="text" [(ngModel)]="title" placeholder="Title" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+    <input type="text" [(ngModel)]="description" placeholder="Description" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+    <input type="text" [(ngModel)]="linkGitHub" placeholder="GitHub Link" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+    <input type="text" [(ngModel)]="linkVercel" placeholder="Vercel Link" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+    <input type="file" (change)="onFileChange($event)" class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+
+    <select [(ngModel)]="tech" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+        <option value="javascript">JavaScript</option>
+        <option value="reactjs">React-JS</option>
+        <option value="fullstack">Full-Stack</option>
+    </select>
+
+    <div class="flex justify-between gap-4">
+        <button (click)="submitForm()"
+            class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+            {{ editMode ? 'Update' : 'Save' }}
+        </button>
+
+        <button type="button" (click)="cancel.emit()"
+            class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition">
+            Cancel
+        </button>
+    </div>
+</section>

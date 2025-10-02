@@ -1,0 +1,9 @@
+<section class='min-h-screen mdl:h-auto w-full pt-10 bg-[#D7D7D7]'>
+    <form action="" class='mt-4 flex flex-col justify-center' [formGroup]="myForm" (ngSubmit)="onSubmit()">
+        <input type="text" class="w-[290px] mdl:w-[400px] mt-3 mx-auto p-2 rounded-md border" placeholder="Please Enter Your Email" formControlName="email">
+        <input type="text" class="w-[290px] mdl:w-[400px] mt-3 mx-auto p-2 rounded-md border" placeholder="Please Enter Your Phone Number" formControlName="phoneNumber">
+        <input type="text" class="w-[290px] mdl:w-[400px] mt-3 mx-auto p-2 rounded-md border" placeholder="Please Enter Your Mesaage" formControlName="message">
+        <button class="mt-10 bg-black text-white px-3 py-1 w-[100px] mx-auto text-[20px] rounded font-semibold transition duration-500 hover:bg-white hover:text-black cursor-pointer" type="submit">Send</button>
+    </form>
+</section>
+
